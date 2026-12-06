@@ -1,0 +1,15 @@
+# --------------------------------------------------------------------
+# Training material (course PDFs, extracted chapters, handouts)
+# Kept locally for reference only - never committed or pushed.
+# Matches PDF files in every folder of the repository.
+# --------------------------------------------------------------------
+*.pdf
+*.PDF
+# OS junk
+.DS_Store
+Thumbs.db
+# Personal copies with real backend values (never commit).
+# Repeated here as a safety net; the app folder has the same rule.
+*.personal.yaml
+# Local editor/launch settings (generated with the real client)
+.vscode/
