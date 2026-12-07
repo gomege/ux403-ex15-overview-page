@@ -120,7 +120,29 @@
     "containerLayout": "resizable",
     "enableLiveFilter": true,
     "considerAnalyticalParameters": false,
-    "cards": {}
+    "cards": {
+      "card00": {
+        "model": "mainModel",
+        "template": "sap.ovp.cards.table",
+        "settings": {
+          "title": "{{card00_title}}",
+          "entitySet": "ZCDS_UX403_OVP_00",
+          "annotationPath": "com.sap.vocabularies.UI.v1.LineItem",
+          "addODataSelect": false
+        }
+      },
+      "card02": {
+        "model": "mainModel",
+        "template": "sap.ovp.cards.stack",
+        "settings": {
+          "title": "{{card02_title}}",
+          "subTitle": "{{card02_subtitle}}",
+          "entitySet": "ZCDS_UX403_OVP_00",
+          "annotationPath": "com.sap.vocabularies.UI.v1.FieldGroup#DETAILED",
+          "addODataSelect": false
+        }
+      }
+    }
   },
   "sap.fiori": {
     "registrationIds": [],

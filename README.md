@@ -339,11 +339,11 @@ One exercise per repository, so `main` is enough.
 ## Open Assumptions
 
 - **`@ObjectModel.foreignKey.association` on fields reached by a path** (`_Product.ProductCategory`) with the associations exposed from `_Product` works as in the course. Check the value helps in step 5.
-- **Currency of `GrossAmount`.** The course renames `TransactionCurrency` to `Currency` and shows amounts with a currency. Check that the currency reference survives the alias; if not, add `@Semantics.amount.currencyCode: 'Currency'` to `GrossAmount` in the view.
+- **Currency of `GrossAmount`** (resolved 07.12.2026: the reference was lost through the alias; `sap:unit` pointed to a non-existent property; fixed with `@Semantics` annotations in the view). The course renames `TransactionCurrency` to `Currency` and shows amounts with a currency. Check that the currency reference survives the alias; if not, add `@Semantics.amount.currencyCode: 'Currency'` to `GrossAmount` in the view.
 - **Cards via the Fiori MCP server.** Not yet known whether it supports OVP table and stack cards; Guided Development is the fallback.
 - **Mock mode.** Generated mock data should fill both cards (one entity set, no association needed). The value helps may stay empty in mock mode.
 - **App experience.** OData V2 Overview Page, as in the course. `@OData.publish` produces OData V2.
-- **Manifest version 2.** `ui5lint` asks for `manifest.json` version 2 (`no-outdated-manifest-version`). The app runs on SAPUI5 1.136 with the OData V2 OVP (`sap.ovp`); not yet verified that `sap.ovp` supports manifest version 2. Left at the generated version until confirmed.
+- **Manifest version 2.** `ui5lint` asks for `manifest.json` version 2 (`no-outdated-manifest-version`). The app runs on SAPUI5 1.136 with the OData V2 OVP (`sap.ovp`); not yet verified that `sap.ovp` supports manifest version 2. Decision 07.12.2026: keep `_version` `1.73.1`; the linter finding is accepted and ignored.
 
 ---
 
@@ -372,10 +372,14 @@ One exercise per repository, so `main` is enough.
 - ✅ Fiori Elements app generated and renamed to `fiorielements-FE/`
 - ✅ clean-up: placeholders in `ui5.yaml`, `ui5-mock.yaml`, `ui5-local.yaml`; relative service URL in `.appGenInfo.json` and the app `README.md`; real values in the untracked `ui5.personal.yaml` (start with `npm run start-personal`); `.nvmrc` (`22`)
 - ✅ generated `webapp/test/` helpers (`flpSandbox.html`, `locate-reuse-libs.js`, `changes_loader.js`, `changes_preview.js`) removed: the `fiori-tools-preview` middleware serves a virtual FLP at the same path (as in Ex14); preview tested live
-- [ ] checks: `run_manifest_validation` pending (MCP); `ui5lint` 1 finding left: *manifest must be migrated to Version 2* (open question, see Open Assumptions)
+- [ ] checks: `run_manifest_validation` pending (MCP); `ui5lint` 1 finding left, *manifest must be migrated to Version 2*: accepted, see Open Assumptions
 - ✅ fix: the generator had been given `SEPM_I_ProductCategory` as filter entity, so the filter bar was empty; `sap.ovp.globalFilterEntitySet` in `manifest.json` corrected to `ZCDS_UX403_OVP_00` (`.appGenInfo.json` still records the original generator input)
 - ✅ step 7 test live (`npm run start-personal`): filter bar with *Product Category* and *Product Type*, value helps with sandbox data (26 categories), no cards yet
-- [ ] table card and stack card added and tested live
+- ✅ step 8: card texts `card00_title`, `card02_title`, `card02_subtitle` with `#XTIT` notes added to `i18n.properties`
+- ✅ step 9: table card `card00` added by hand to `manifest.json` (`sap.ovp.cards.table`, entity set `ZCDS_UX403_OVP_00`, `UI.LineItem`, title `{{card00_title}}`). The model is `mainModel` (the generator names the model so; the course's `mainService` is the data source). Live: *Recent Sales — 5 of 122*, columns *Sales Order ID*, *Product ID*, *Gross Amount*, as in the course; amounts first without currency (`1K`), fixed in the backend with `@Semantics.amount.currencyCode: 'Currency'` / `@Semantics.currencyCode: true` in `ZCDS_UX403_OVP_00` (now `1K EUR`)
+- ✅ step 10: stack card `card02` added by hand (`sap.ovp.cards.stack`, `title` `{{card02_title}}`, `subTitle` `{{card02_subtitle}}`, `annotationPath` `com.sap.vocabularies.UI.v1.FieldGroup#DETAILED`, model `mainModel`). Live: *Sales Orders / Item*, "20 of 122"; object stream with quick view cards *Sales Order: 500000000*, items 10/20/30, Product, Product Category (*Notebooks*), Product Type, Company Name (*SAP*), Gross Amount with currency. Product Type shows `PR ()`: the type has no text in the sandbox
+- [ ] mock snapshot `webapp/localService/mainService/metadata.xml` predates the currency fix: refresh from the sandbox (ask first)
+- ✅ table card and stack card added and tested live (filter test with *Computer System Accessories* still to do)
 - [ ] deployed and tested in the sandbox
 
 ---
