@@ -19,7 +19,9 @@ define view ZCDS_UX403_OVP_00
       _Product.ProductType,
 
       _SalesOrder._Customer.CompanyName,
+      @Semantics.amount.currencyCode: 'Currency'
       GrossAmountInTransacCurrency as GrossAmount,
+      @Semantics.currencyCode: true
       TransactionCurrency          as Currency,
       _SalesOrder.CreationDateTime,
       'sap-icon://sales-order'     as SAPIconUrl,
