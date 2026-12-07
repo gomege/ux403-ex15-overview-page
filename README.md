@@ -382,7 +382,7 @@ One exercise per repository, so `main` is enough.
 - ✅ table card and stack card added and tested live; filter test (task 10) with *Computer System Accessories*: both cards filtered to 6 items (*Recent Sales* "5 of 6", e.g. `500000005` / `HT-1110`; *Sales Orders* "6 of 6")
 - ✅ step 11 prepared: `ui5-deploy.yaml` (placeholders, BSP `ZUX403_OVP`, package `$ZCODE_UX403_UI`, no transport), untracked `ui5-deploy.personal.yaml`, scripts `deploy`, `deploy-test`, `undeploy` as in Ex14; `npm run build` OK
 - ✅ deployed 07.12.2026 with `npm run deploy`: BSP `ZUX403_OVP` in `$ZCODE_UX403_UI`, no transport
-- [ ] app tested in the sandbox (`/sap/bc/ui5_ui5/sap/zux403_ovp/index.html`)
+- ✅ app tested in the sandbox (`/sap/bc/ui5_ui5/sap/zux403_ovp/index.html`): works
 
 ---
 
