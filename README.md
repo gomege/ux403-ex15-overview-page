@@ -378,8 +378,8 @@ One exercise per repository, so `main` is enough.
 - ✅ step 8: card texts `card00_title`, `card02_title`, `card02_subtitle` with `#XTIT` notes added to `i18n.properties`
 - ✅ step 9: table card `card00` added by hand to `manifest.json` (`sap.ovp.cards.table`, entity set `ZCDS_UX403_OVP_00`, `UI.LineItem`, title `{{card00_title}}`). The model is `mainModel` (the generator names the model so; the course's `mainService` is the data source). Live: *Recent Sales — 5 of 122*, columns *Sales Order ID*, *Product ID*, *Gross Amount*, as in the course; amounts first without currency (`1K`), fixed in the backend with `@Semantics.amount.currencyCode: 'Currency'` / `@Semantics.currencyCode: true` in `ZCDS_UX403_OVP_00` (now `1K EUR`)
 - ✅ step 10: stack card `card02` added by hand (`sap.ovp.cards.stack`, `title` `{{card02_title}}`, `subTitle` `{{card02_subtitle}}`, `annotationPath` `com.sap.vocabularies.UI.v1.FieldGroup#DETAILED`, model `mainModel`). Live: *Sales Orders / Item*, "20 of 122"; object stream with quick view cards *Sales Order: 500000000*, items 10/20/30, Product, Product Category (*Notebooks*), Product Type, Company Name (*SAP*), Gross Amount with currency. Product Type shows `PR ()`: the type has no text in the sandbox
-- [ ] mock snapshot `webapp/localService/mainService/metadata.xml` predates the currency fix: refresh from the sandbox (ask first)
-- ✅ table card and stack card added and tested live (filter test with *Computer System Accessories* still to do)
+- ✅ mock snapshot `webapp/localService/mainService/metadata.xml` refreshed from the sandbox after the currency fix (only change: `GrossAmount` `sap:unit="Currency"`); `ZCDS_UX403_OVP_00_CDS_VAN.xml` unchanged. `npm run start-mock`: both cards, amounts with (generated) currency
+- ✅ table card and stack card added and tested live; filter test (task 10) with *Computer System Accessories*: both cards filtered to 6 items (*Recent Sales* "5 of 6", e.g. `500000005` / `HT-1110`; *Sales Orders* "6 of 6")
 - [ ] deployed and tested in the sandbox
 
 ---

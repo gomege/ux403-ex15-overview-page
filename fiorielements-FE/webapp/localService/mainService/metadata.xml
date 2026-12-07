@@ -60,7 +60,7 @@
                 <Property Name="ProductCategory" Type="Edm.String" MaxLength="40" sap:label="Category" sap:quickinfo="EPM: Product Category" sap:value-list="standard"/>
                 <Property Name="ProductType" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:text="to_ProductType/ProductType_Text" sap:label="Type Code" sap:quickinfo="EPM: Product Type Code" sap:value-list="standard"/>
                 <Property Name="CompanyName" Type="Edm.String" MaxLength="80" sap:label="Company" sap:quickinfo="EPM: Company Name"/>
-                <Property Name="GrossAmount" Type="Edm.Decimal" Precision="16" Scale="3" sap:unit="P1CD4F59C2F2B72ADA11C51A74A23EF06" sap:label="Gross Amount" sap:quickinfo="EPM: Total Gross Amount"/>
+                <Property Name="GrossAmount" Type="Edm.Decimal" Precision="16" Scale="3" sap:unit="Currency" sap:label="Gross Amount" sap:quickinfo="EPM: Total Gross Amount"/>
                 <Property Name="Currency" Type="Edm.String" MaxLength="5" sap:label="Currency Code" sap:quickinfo="EPM: Currency Code" sap:semantics="currency-code"/>
                 <Property Name="CreationDateTime" Type="Edm.DateTimeOffset" Precision="7" sap:label="Created At" sap:quickinfo="EPM: Created At" sap:creatable="false" sap:updatable="false"/>
                 <Property Name="SAPIconUrl" Type="Edm.String" MaxLength="22"/>
