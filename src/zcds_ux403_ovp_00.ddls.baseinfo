@@ -1,0 +1,17 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "SEPM_I_BUSINESSPARTNER",
+      "SEPM_I_PRODUCT",
+      "SEPM_I_SALESORDER",
+      "SEPM_I_SALESORDERITEM"
+    ],
+    "ASSOCIATED": [
+      "SEPM_I_PRODUCTCATEGORY",
+      "SEPM_I_PRODUCTTYPE"
+    ],
+    "BASE": [
+      "SEPM_I_PRODUCT"
+    ]
+  }
+}

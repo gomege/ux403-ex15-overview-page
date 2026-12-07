@@ -1,0 +1,33 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: { typeName:       'Sales Order',
+                  typeNamePlural: 'Sales Orders',
+                  imageUrl:       'SAPIconUrl',
+                  title:          { label: 'Sales Order ID',   value: 'SalesOrder' },
+                  description:    { label: 'Sales Order Item', value: 'SalesOrderItem' } }
+annotate view ZCDS_UX403_OVP_00 with
+{
+  @UI.facet: [ { type:            #FIELDGROUP_REFERENCE,
+                 targetQualifier: 'DETAILED',
+                 isSummary:       true } ]
+  @UI.lineItem: [ { position: 10 } ]
+  SalesOrder;
+
+  @UI.lineItem:   [ { position: 20 } ]
+  @UI.fieldGroup: [ { position: 10, qualifier: 'DETAILED', label: 'Product' } ]
+  Product;
+
+  @UI.selectionField: [ { position: 10 } ]
+  @UI.fieldGroup:     [ { position: 20, qualifier: 'DETAILED', label: 'Product Category' } ]
+  ProductCategory;
+
+  @UI.selectionField: [ { position: 20 } ]
+  @UI.fieldGroup:     [ { position: 30, qualifier: 'DETAILED', label: 'Product Type' } ]
+  ProductType;
+
+  @UI.fieldGroup: [ { position: 40, qualifier: 'DETAILED', label: 'Company Name' } ]
+  CompanyName;
+
+  @UI.lineItem:   [ { position: 30 } ]
+  @UI.fieldGroup: [ { position: 50, qualifier: 'DETAILED', label: 'Gross Amount' } ]
+  GrossAmount;
+}
