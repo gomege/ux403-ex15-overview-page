@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+# Deploy configuration with placeholders. Real values only in the untracked
+# ui5-deploy.personal.yaml (same content, host and client filled in).
+specVersion: "4.0"
+metadata:
+  name: ztrainovp.salesoverview
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        ignoreCertErrors: false
+        target:
+          url: https://<backend-host>:<port>
+          client: '<client>'
+        app:
+          name: ZUX403_OVP
+          description: UX403 Overview Page
+          package: $ZCODE_UX403_UI
+          transport: ''
+        exclude:
+          - /test/

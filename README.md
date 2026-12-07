@@ -380,7 +380,9 @@ One exercise per repository, so `main` is enough.
 - ✅ step 10: stack card `card02` added by hand (`sap.ovp.cards.stack`, `title` `{{card02_title}}`, `subTitle` `{{card02_subtitle}}`, `annotationPath` `com.sap.vocabularies.UI.v1.FieldGroup#DETAILED`, model `mainModel`). Live: *Sales Orders / Item*, "20 of 122"; object stream with quick view cards *Sales Order: 500000000*, items 10/20/30, Product, Product Category (*Notebooks*), Product Type, Company Name (*SAP*), Gross Amount with currency. Product Type shows `PR ()`: the type has no text in the sandbox
 - ✅ mock snapshot `webapp/localService/mainService/metadata.xml` refreshed from the sandbox after the currency fix (only change: `GrossAmount` `sap:unit="Currency"`); `ZCDS_UX403_OVP_00_CDS_VAN.xml` unchanged. `npm run start-mock`: both cards, amounts with (generated) currency
 - ✅ table card and stack card added and tested live; filter test (task 10) with *Computer System Accessories*: both cards filtered to 6 items (*Recent Sales* "5 of 6", e.g. `500000005` / `HT-1110`; *Sales Orders* "6 of 6")
-- [ ] deployed and tested in the sandbox
+- ✅ step 11 prepared: `ui5-deploy.yaml` (placeholders, BSP `ZUX403_OVP`, package `$ZCODE_UX403_UI`, no transport), untracked `ui5-deploy.personal.yaml`, scripts `deploy`, `deploy-test`, `undeploy` as in Ex14; `npm run build` OK
+- ✅ deployed 07.12.2026 with `npm run deploy`: BSP `ZUX403_OVP` in `$ZCODE_UX403_UI`, no transport
+- [ ] app tested in the sandbox (`/sap/bc/ui5_ui5/sap/zux403_ovp/index.html`)
 
 ---
 
@@ -389,6 +391,7 @@ One exercise per repository, so `main` is enough.
 - **Filter entity in the generator:** the generator's list of filter entities includes the value-help entity sets (e.g. `SEPM_I_ProductCategory`). Pick `ZCDS_UX403_OVP_00Type`; otherwise the OVP filter bar stays empty. Check `sap.ovp.globalFilterEntitySet` in `manifest.json` after generation.
 - **npm scripts** run only inside `fiorielements-FE/` (or with `npm --prefix fiorielements-FE run …`); the repository root has no `package.json`.
 - **Stale `sap-iapp-state` links** from earlier runs cause *"Could not parse navigation variant from URL"*; open the app without the state parameter.
+- **Deploy target from the personal yaml:** `ui5.personal.yaml` has two `url:` entries; the first is the UI5 library source (`https://ui5.sap.com`), the backend comes under `backend:`. Copying the first one into `ui5-deploy.personal.yaml` sent the deploy to ui5.sap.com (403, nothing deployed). Check the target host in the `deploy-test` summary, not only app, package and files.
 
 ---
 
