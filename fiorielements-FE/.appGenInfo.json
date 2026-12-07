@@ -1,0 +1,28 @@
+{
+  "generationParameters": {
+    "generationDate": "Mon Dec 07 2026 13:45:05 GMT+0100 (Central European Standard Time)",
+    "generatorPlatform": "Visual Studio Code",
+    "serviceType": "SAP System (ABAP On-Premise)",
+    "metadataFilename": "",
+    "serviceUrl": "/sap/opu/odata/sap/ZCDS_UX403_OVP_00_CDS",
+    "appName": "salesoverview",
+    "appTitle": "UX403 Overview Page",
+    "appDescription": "UX403 Overview Page",
+    "appNamespace": "ztrainovp",
+    "ui5Theme": "sap_horizon",
+    "ui5Version": "1.136.23",
+    "enableEslint": true,
+    "enableTypeScript": false,
+    "showMockDataInfo": true,
+    "generatorVersion": "1.34.0",
+    "template": "Overview Page V2",
+    "generatorName": "SAP Fiori Application Generator",
+    "entityRelatedConfig": [
+      {
+        "type": "Filter Entity Type",
+        "value": "SEPM_I_ProductCategory"
+      }
+    ],
+    "launchText": "To launch the generated application, run the following from the generated application root folder:\n\n```\n    npm start\n```"
+  }
+}

@@ -343,6 +343,7 @@ One exercise per repository, so `main` is enough.
 - **Cards via the Fiori MCP server.** Not yet known whether it supports OVP table and stack cards; Guided Development is the fallback.
 - **Mock mode.** Generated mock data should fill both cards (one entity set, no association needed). The value helps may stay empty in mock mode.
 - **App experience.** OData V2 Overview Page, as in the course. `@OData.publish` produces OData V2.
+- **Manifest version 2.** `ui5lint` asks for `manifest.json` version 2 (`no-outdated-manifest-version`). The app runs on SAPUI5 1.136 with the OData V2 OVP (`sap.ovp`); not yet verified that `sap.ovp` supports manifest version 2. Left at the generated version until confirmed.
 
 ---
 
@@ -361,11 +362,19 @@ One exercise per repository, so `main` is enough.
 - ✅ repository created; conventions, `.abapgit.xml` and `.gitignore` copied from Ex14
 - ✅ Claude Code files protected by local Git hooks
 - ✅ backend source prepared (steps 2–3)
-- [ ] checklist *Before Scaffolding* completed
-- [ ] backend objects created and activated (company sandbox)
-- [ ] service registered as local object and verified
-- [ ] backend pushed with abapGit
-- [ ] Fiori Elements app generated, cleaned and validated
+**Office PC (07.12.2026)**
+
+- ✅ clone restored on the office PC; local files, guard and MCP servers set up
+- ✅ checklist *Before Scaffolding* completed
+- ✅ backend objects created and activated (company sandbox)
+- ✅ service registered as local object and verified
+- ✅ backend pushed with abapGit (`initial abapGit commit`): package, DDLS, DDLX, `IWSV`/`IWMO`/`IWVB`, one `SUSH` (authorization default `S_SERVICE`, no system ID or client); no `SICF`/`IWSG`
+- ✅ Fiori Elements app generated and renamed to `fiorielements-FE/`
+- ✅ clean-up: placeholders in `ui5.yaml`, `ui5-mock.yaml`, `ui5-local.yaml`; relative service URL in `.appGenInfo.json` and the app `README.md`; real values in the untracked `ui5.personal.yaml` (start with `npm run start-personal`); `.nvmrc` (`22`)
+- ✅ generated `webapp/test/` helpers (`flpSandbox.html`, `locate-reuse-libs.js`, `changes_loader.js`, `changes_preview.js`) removed: the `fiori-tools-preview` middleware serves a virtual FLP at the same path (as in Ex14); preview tested live
+- [ ] checks: `run_manifest_validation` pending (MCP); `ui5lint` 1 finding left: *manifest must be migrated to Version 2* (open question, see Open Assumptions)
+- ✅ fix: the generator had been given `SEPM_I_ProductCategory` as filter entity, so the filter bar was empty; `sap.ovp.globalFilterEntitySet` in `manifest.json` corrected to `ZCDS_UX403_OVP_00` (`.appGenInfo.json` still records the original generator input)
+- ✅ step 7 test live (`npm run start-personal`): filter bar with *Product Category* and *Product Type*, value helps with sandbox data (26 categories), no cards yet
 - [ ] table card and stack card added and tested live
 - [ ] deployed and tested in the sandbox
 
@@ -373,7 +382,9 @@ One exercise per repository, so `main` is enough.
 
 ## Lessons Learned
 
-*To be filled in during the exercise.*
+- **Filter entity in the generator:** the generator's list of filter entities includes the value-help entity sets (e.g. `SEPM_I_ProductCategory`). Pick `ZCDS_UX403_OVP_00Type`; otherwise the OVP filter bar stays empty. Check `sap.ovp.globalFilterEntitySet` in `manifest.json` after generation.
+- **npm scripts** run only inside `fiorielements-FE/` (or with `npm --prefix fiorielements-FE run …`); the repository root has no `package.json`.
+- **Stale `sap-iapp-state` links** from earlier runs cause *"Could not parse navigation variant from URL"*; open the app without the state parameter.
 
 ---
 
