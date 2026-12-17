@@ -392,6 +392,7 @@ One exercise per repository, so `main` is enough.
 - **npm scripts** run only inside `fiorielements-FE/` (or with `npm --prefix fiorielements-FE run …`); the repository root has no `package.json`.
 - **Stale `sap-iapp-state` links** from earlier runs cause *"Could not parse navigation variant from URL"*; open the app without the state parameter.
 - **Deploy target from the personal yaml:** `ui5.personal.yaml` has two `url:` entries; the first is the UI5 library source (`https://ui5.sap.com`), the backend comes under `backend:`. Copying the first one into `ui5-deploy.personal.yaml` sent the deploy to ui5.sap.com (403, nothing deployed). Check the target host in the `deploy-test` summary, not only app, package and files.
+- **PowerShell may block `npm`** on Windows (added 17.12.2026, found in Ex16) (*npm.ps1 is not digitally signed*, execution policy): call `npm.cmd` instead, e.g. `npm.cmd run start-mock`. Don't loosen the execution policy.
 
 ---
 
